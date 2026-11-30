@@ -1,9 +1,14 @@
+name: cd
+
 on:
   push:
     branches: [main]
 
 jobs:
   Deploy:
+    -name: deploy
+    runs-on: ubuntu-latest
+    
     steps:
       - name: Check out code
         uses: actions/checkout@v6
