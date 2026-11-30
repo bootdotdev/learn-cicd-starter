@@ -6,9 +6,9 @@ on:
 
 jobs:
   Deploy:
-    -name: deploy
+    name: deploy
     runs-on: ubuntu-latest
-    
+
     steps:
       - name: Check out code
         uses: actions/checkout@v6
