@@ -7,8 +7,8 @@ import (
 	"log"
 	"net/http"
 	"os"
-	"time"
 	"strconv"
+	"time"
 
 	"github.com/go-chi/chi"
 	"github.com/go-chi/cors"
@@ -40,12 +40,11 @@ func main() {
 	// choosing to sanitize the port number for:
 	// G706 (CWE-117): Log injection via taint analysis: log.Printf (Confidence: HIGH, Severity: LOW)
 
-  portNum, err := strconv.Atoi(port)
+	portNum, err := strconv.Atoi(port)
 	if err != nil {
-      log.Printf("invalid port")
-			os.Exit(1)
+		log.Printf("invalid port")
+		os.Exit(1)
 	}
-
 
 	apiCfg := apiConfig{}
 
@@ -104,12 +103,12 @@ func main() {
 	//  G112 (CWE-400): Potential Slowloris Attack because ReadHeaderTimeout is not configured in the http.Server (Confidence: LOW, Severity: MEDIUM)
 
 	srv := &http.Server{
-		Addr:    ":" + port,
-		Handler: router,
+		Addr:              ":" + port,
+		Handler:           router,
 		ReadHeaderTimeout: 10 * time.Second,
-		ReadTimeout: 30 * time.Second,
-		WriteTimeout: 30 * time.Second,
-		IdleTimeout: 120 * time.Second,
+		ReadTimeout:       30 * time.Second,
+		WriteTimeout:      30 * time.Second,
+		IdleTimeout:       120 * time.Second,
 	}
 
 	log.Printf("Serving on port: %s\n", portNum)
