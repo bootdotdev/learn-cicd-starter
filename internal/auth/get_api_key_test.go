@@ -10,7 +10,7 @@ func TestGetAPIKey(t *testing.T) {
 	headers.Set("Authorization", "ApiKey my-secret-key")
 	got, err := GetAPIKey(headers)
 
-	if err != nil {
+	if err == nil {
       t.Fatalf("unexpected error: %v", err)
 	}
 
