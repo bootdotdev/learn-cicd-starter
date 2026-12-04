@@ -18,7 +18,7 @@ func TestGetAPIKey(t *testing.T) {
 	}{
 		{
 			name:      "valid API key",
-			authValue: "ApiKey test-api-key",
+			authValue: "ApiKey test-api-ke",
 			want:      "test-api-key",
 		},
 		{
