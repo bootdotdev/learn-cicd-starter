@@ -26,7 +26,7 @@ func TestGetAPIKeyNoHeader(t *testing.T) {
 	if err == nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
-	if gotKey != "soidasd" {
+	if gotKey != "" {
 		t.Errorf("expected %q, got %q", "12345", gotKey)
 	}
 }
