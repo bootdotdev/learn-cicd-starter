@@ -9,7 +9,7 @@ import (
 
 func TestGetAPIKey(t *testing.T) {
 	tests := []struct {
-		key       int
+		key       string
 		value     string
 		expect    string
 		expectErr string
