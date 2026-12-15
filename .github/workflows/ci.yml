@@ -18,6 +18,12 @@ jobs:
         with:
           go-version: "1.27.1"
 
+      - name: Install gosec
+        run: go install github.com/securego/gosec/v2/cmd/gosec@latest
+        
+      - name: Run gosec
+        run: gosec ./...
+
       - name: Force Failure
         run: go test ./... -cover
 
