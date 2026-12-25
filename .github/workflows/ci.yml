@@ -14,5 +14,5 @@ jobs:
         uses: actions/setup-go@v6
         with:
           go-version: "1.27.1"
-      - name: Force Failure
+      - name: Check Go Version
         run: go version
