@@ -46,10 +46,13 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Check out code
+        uses: actions/checkout@v6
+
       - name: Install gosec
         run: |
           go install github.com/securego/gosec/v2/cmd/gosec@latest
           echo "$(go env GOPATH)/bin" >> $GITHUB_PATH
 
-      - name: gosec
+      - name: Check with gosec
         run: gosec ./...
