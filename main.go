@@ -7,6 +7,8 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"strconv"
+	"strings"
 	"time"
 
 	"github.com/go-chi/chi"
@@ -32,6 +34,7 @@ func main() {
 	}
 
 	port := os.Getenv("PORT")
+
 	if port == "" {
 		log.Fatal("PORT environment variable is not set")
 	}
@@ -94,6 +97,7 @@ func main() {
 		Handler: router,
 		ReadHeaderTimeout: time.Second * 10	}
 
-	log.Printf("Serving on port: %s\n", port)
+	sanitisedPort := strings.NewReplacer("\n", "", "\r", "").Replace(port)	
+	log.Printf("Serving on port: %s", strconv.Quote(sanitisedPort))
 	log.Fatal(srv.ListenAndServe())
 }
