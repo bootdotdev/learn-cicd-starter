@@ -46,5 +46,5 @@ jobs:
           go install github.com/securego/gosec/v2/cmd/gosec@latest
           echo "$(go env GOPATH)/bin" >> $GITHUB_PATH
 
-      - name: Scan GoSec
+      - name: gosec
         run: gosec ./...
