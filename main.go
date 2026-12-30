@@ -93,11 +93,11 @@ func main() {
 
 	router.Mount("/v1", v1Router)
 	srv := &http.Server{
-		Addr:    ":" + port,
-		Handler: router,
-		ReadHeaderTimeout: time.Second * 10	}
+		Addr:              ":" + port,
+		Handler:           router,
+		ReadHeaderTimeout: time.Second * 10}
 
-	sanitisedPort := strings.NewReplacer("\n", "", "\r", "").Replace(port)	
+	sanitisedPort := strings.NewReplacer("\n", "", "\r", "").Replace(port)
 	log.Printf("Serving on port: %s", strconv.Quote(sanitisedPort))
 	log.Fatal(srv.ListenAndServe())
 }
