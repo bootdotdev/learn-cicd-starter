@@ -41,6 +41,11 @@ jobs:
       - name: Lint
         run: staticcheck ./...
 
+  gosec:
+    name: gosec
+    runs-on: ubuntu-latest
+
+    steps:
       - name: Install gosec
         run: |
           go install github.com/securego/gosec/v2/cmd/gosec@latest
