@@ -30,6 +30,9 @@ jobs:
       - name: Check out code
         uses: actions/checkout@v6
 
+      - name: Lint
+        run: staticcheck ./...
+
       - name: Install staticcheck
         run: |
           go install honnef.co/go/tools/cmd/staticcheck@latest
@@ -38,5 +41,10 @@ jobs:
       - name: Style
         run: test -z $(go fmt ./...) 
 
-      - name: Lint
-        run: staticcheck ./...
+      - name: Install gosec
+        run: |
+          go install github.com/securego/gosec/v2/cmd/gosec@latest
+          echo "$(go env GOPATH)/bin" >> $GITHUB_PATH
+
+      - name: Scan GoSec
+        run: gosec ./...
