@@ -18,5 +18,28 @@ jobs:
         with:
           go-version: "1.27.1"
 
-      - name: build app
+      - name: buildprod.sh
         run: scripts/buildprod.sh
+
+  gcloud_build:
+    name: Build and Push Container to Gcloud Registry
+    # Add "id-token" with the intended permissions.
+    permissions:
+      contents: 'read'
+      id-token: 'write'
+
+    steps:
+    - id: 'auth'
+      uses: 'google-github-actions/auth@v2'
+      with:
+        workload_identity_provider: 'projects/1085883640605/locations/global/workloadIdentityPools/github/providers/my-repo'
+        service_account: 'cloud-run-deployer@notely-519306.iam.gserviceaccount.com'
+
+    - name: 'Set up Cloud SDK'
+      uses: 'google-github-actions/setup-gcloud@v3'
+
+    - name: 'Use gcloud CLI'
+      run: 'gcloud info'
+
+    - name: Build Container
+      run: gcloud builds submit --tag us-central1-docker.pkg.dev/notely-519306/notely-ar-repo/notely:latest .
