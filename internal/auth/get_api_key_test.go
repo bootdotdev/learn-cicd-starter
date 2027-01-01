@@ -8,11 +8,11 @@ import (
 
 func TestGetAPIKey(t *testing.T) {
 	tests := []struct {
-		name       string
-		headers    http.Header
-		wantKey    string
-		wantErr    error // sentinel error, if one is expected
-		wantAnyErr bool  // true if any non-nil error is acceptable
+		name      string
+		headers   http.Header
+		wantKey   string
+		wantErr   error // sentinel error, if one is expected
+		wantAnyErr bool // true if any non-nil error is acceptable
 	}{
 		{
 			name:    "valid ApiKey header",
