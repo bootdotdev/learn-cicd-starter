@@ -6,6 +6,7 @@ on:
 
 jobs:
   tests:
+    name: Tests
     runs-on: ubuntu-latest
 
     steps:
@@ -27,6 +28,7 @@ jobs:
         run: gosec ./... 
     
   style:
+    name: Style
     runs-on: ubuntu-latest
     
     steps:
